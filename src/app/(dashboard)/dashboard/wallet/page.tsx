@@ -61,7 +61,7 @@ export default function WalletPage() {
         </div>
         <div className="glass-card rounded-2xl px-6 py-4 border-primary/20 bg-primary/5">
           <p className="text-xs text-muted-foreground mb-0.5">Available Balance</p>
-          <p className="text-2xl font-black text-white"><span className="text-primary">$</span>{balance.toFixed(2)}</p>
+          <p className="text-2xl font-black text-white"><span className="text-primary">₹</span>{balance.toFixed(2)}</p>
         </div>
       </FadeIn>
 
@@ -139,9 +139,9 @@ export default function WalletPage() {
                 {/* Amount */}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground mb-2">Amount (USD)</p>
+                    <p className="text-sm font-medium text-muted-foreground mb-2">Amount (INR)</p>
                     <div className="relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold text-lg">$</span>
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold text-lg">₹</span>
                       <Input
                         type="number"
                         value={amount}

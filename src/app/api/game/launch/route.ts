@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       game_uuid: gameId,
       player_id: userId,
       player_name: "LuckyPlayer",
-      currency: "USD",
+      currency: "INR",
       session_id: crypto.randomUUID(),
       return_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/games`
     };

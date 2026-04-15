@@ -397,7 +397,7 @@ export default function GamePage({ params }: { params: Promise<{ id: string }> }
                 <div className="glass-card rounded-2xl p-5 border-primary/20 bg-gradient-to-b from-primary/10 to-transparent">
                   <p className="text-muted-foreground text-sm mb-1 uppercase tracking-wider font-bold text-[10px]">Active Wallet</p>
                   <p className="text-3xl font-black text-white flex items-center gap-1">
-                    <span className="text-primary text-xl">$</span>{balance.toFixed(2)}
+                    <span className="text-primary text-xl">₹</span>{balance.toFixed(2)}
                   </p>
                 </div>
               </FadeIn>
@@ -416,7 +416,7 @@ export default function GamePage({ params }: { params: Promise<{ id: string }> }
                       <Minus className="w-5 h-5" />
                     </button>
                     <div className="flex-1 relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold text-lg">$</span>
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold text-lg">₹</span>
                       <Input
                         type="number"
                         value={betAmount}

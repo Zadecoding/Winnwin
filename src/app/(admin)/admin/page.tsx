@@ -28,9 +28,9 @@ export default function AdminPage() {
   
   const stats = [
     { icon: Users, label: 'Total Users', value: '12,458', change: '+234 today', color: 'text-blue-400', bg: 'bg-blue-500/10' },
-    { icon: DollarSign, label: 'Total Revenue', value: '$842K', change: '+12.5% this week', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+    { icon: DollarSign, label: 'Total Revenue', value: '₹842K', change: '+12.5% this week', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
     { icon: Activity, label: 'Active Sessions', value: '1,847', change: 'Live now', color: 'text-primary', bg: 'bg-primary/10' },
-    { icon: TrendingUp, label: 'Total Bets Today', value: '$126K', change: '+8% vs yesterday', color: 'text-purple-400', bg: 'bg-purple-500/10' },
+    { icon: TrendingUp, label: 'Total Bets Today', value: '₹126K', change: '+8% vs yesterday', color: 'text-purple-400', bg: 'bg-purple-500/10' },
   ];
 
   const TABS = [

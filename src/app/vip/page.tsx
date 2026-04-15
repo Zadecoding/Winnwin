@@ -14,7 +14,7 @@ import {
 const VIP_TIERS = [
   {
     name: 'Bronze',
-    minWager: '$0',
+    minWager: '₹0',
     cashback: '0.5%',
     color: 'from-amber-700 to-amber-900',
     borderColor: 'border-amber-700/30',
@@ -26,7 +26,7 @@ const VIP_TIERS = [
   },
   {
     name: 'Silver',
-    minWager: '$500',
+    minWager: '₹500',
     cashback: '1%',
     color: 'from-slate-400 to-slate-600',
     borderColor: 'border-slate-400/30',
@@ -38,7 +38,7 @@ const VIP_TIERS = [
   },
   {
     name: 'Gold',
-    minWager: '$5,000',
+    minWager: '₹5,000',
     cashback: '2%',
     color: 'from-primary to-[#FFED94]',
     borderColor: 'border-primary/40',
@@ -51,7 +51,7 @@ const VIP_TIERS = [
   },
   {
     name: 'Platinum',
-    minWager: '$25,000',
+    minWager: '₹25,000',
     cashback: '3.5%',
     color: 'from-cyan-400 to-blue-600',
     borderColor: 'border-cyan-400/30',
@@ -63,7 +63,7 @@ const VIP_TIERS = [
   },
   {
     name: 'Diamond',
-    minWager: '$100,000',
+    minWager: '₹100,000',
     cashback: '5%',
     color: 'from-purple-500 to-pink-600',
     borderColor: 'border-purple-500/40',

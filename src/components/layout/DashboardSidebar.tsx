@@ -70,7 +70,7 @@ export function DashboardSidebar() {
       <div className="mx-4 mt-4 p-3 rounded-xl bg-primary/5 border border-primary/20 flex items-center justify-between">
         <div>
           <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Balance</p>
-          <p className="font-black text-white text-sm"><span className="text-primary">$</span>1,250.00</p>
+          <p className="font-black text-white text-sm"><span className="text-primary">₹</span>1,250.00</p>
         </div>
         <Link href="/dashboard/wallet">
           <div className="w-8 h-8 rounded-lg bg-primary/20 hover:bg-primary/30 flex items-center justify-center text-primary transition-colors">
@@ -98,7 +98,7 @@ export function DashboardSidebar() {
           <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
             <div className="h-full bg-gradient-to-r from-primary to-[#FFED94] w-[30%]" />
           </div>
-          <p className="text-[10px] text-muted-foreground mt-1">$350 / $500 to Silver</p>
+          <p className="text-[10px] text-muted-foreground mt-1">₹350 / ₹500 to Silver</p>
         </div>
       </div>
 

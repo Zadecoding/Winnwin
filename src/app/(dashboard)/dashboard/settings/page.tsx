@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createClient } from '@/lib/supabase/client';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,6 +23,21 @@ export default function SettingsPage() {
     emailBonuses: true, emailDeposits: true, emailGame: false,
     smsDeposits: false, smsWithdrawals: true,
   });
+
+  useEffect(() => {
+    async function getUser() {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setProfile(p => ({
+          ...p,
+          email: user.email || 'user@example.com',
+          username: user.user_metadata?.username || user.user_metadata?.full_name || user.email?.split('@')[0] || 'lucky_winner',
+        }));
+      }
+    }
+    getUser();
+  }, []);
 
   const handleSave = async () => {
     setSaving(true);
@@ -238,7 +254,7 @@ export default function SettingsPage() {
             <h2 className="text-lg font-bold text-white">Game & Display Preferences</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
-                { label: 'Currency', value: 'USD ($)', options: ['USD ($)', 'EUR (€)', 'GBP (£)', 'INR (₹)'] },
+                { label: 'Currency', value: 'INR ($)', options: ['INR ($)', 'EUR (€)', 'GBP (£)', 'INR (₹)'] },
                 { label: 'Language', value: 'English', options: ['English', 'Hindi', 'Spanish', 'French'] },
                 { label: 'Odds Format', value: 'Decimal', options: ['Decimal', 'Fractional', 'American'] },
                 { label: 'Time Zone', value: 'Asia/Kolkata (IST)', options: ['Asia/Kolkata (IST)', 'UTC', 'America/New_York (EST)', 'Europe/London (GMT)'] },

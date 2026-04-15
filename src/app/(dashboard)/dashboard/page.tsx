@@ -34,7 +34,7 @@ export default function DashboardOverviewPage() {
               <div>
                 <p className="text-muted-foreground font-medium mb-1">Total Balance</p>
                 <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-                  <span className="text-primary">$</span>
+                  <span className="text-primary">₹</span>
                   {balance.toFixed(2)}
                 </h2>
               </div>
@@ -63,7 +63,7 @@ export default function DashboardOverviewPage() {
             <div className="w-full h-2 bg-white/10 rounded-full mb-4 overflow-hidden">
               <div className="h-full bg-gradient-to-r from-primary to-[#FFED94] w-[75%]" />
             </div>
-            <p className="text-sm text-muted-foreground mb-6">You are $250.00 away from Diamond Tier.</p>
+            <p className="text-sm text-muted-foreground mb-6">You are ₹250.00 away from Diamond Tier.</p>
             <Button variant="link" className="p-0 h-auto text-primary justify-start gap-1">
               View VIP Benefits <ArrowUpRight className="w-4 h-4" />
             </Button>

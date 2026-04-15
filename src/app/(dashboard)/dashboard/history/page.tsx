@@ -44,10 +44,10 @@ export default function HistoryPage() {
       <FadeIn delay={0.1}>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { icon: TrendingUp, label: 'Total Won', value: `$${totalWon.toFixed(0)}`, color: 'text-emerald-400' },
-            { icon: Gamepad2, label: 'Total Bet', value: `$${totalBet.toFixed(0)}`, color: 'text-white' },
-            { icon: CheckCircle, label: 'Net P&L', value: `${netPL >= 0 ? '+' : ''}$${netPL.toFixed(0)}`, color: netPL >= 0 ? 'text-emerald-400' : 'text-red-400' },
-            { icon: Calendar, label: 'Total Deposited', value: `$${totalDeposited.toFixed(0)}`, color: 'text-primary' },
+            { icon: TrendingUp, label: 'Total Won', value: `₹${totalWon.toFixed(0)}`, color: 'text-emerald-400' },
+            { icon: Gamepad2, label: 'Total Bet', value: `₹${totalBet.toFixed(0)}`, color: 'text-white' },
+            { icon: CheckCircle, label: 'Net P&L', value: `${netPL >= 0 ? '+' : ''}₹${Math.abs(netPL).toFixed(0)}`, color: netPL >= 0 ? 'text-emerald-400' : 'text-red-400' },
+            { icon: Calendar, label: 'Total Deposited', value: `₹${totalDeposited.toFixed(0)}`, color: 'text-primary' },
           ].map(stat => {
             const Icon = stat.icon;
             return (
@@ -148,7 +148,7 @@ export default function HistoryPage() {
                     <p className={`font-black text-sm ${
                       tx.amount > 0 ? 'text-emerald-400' : 'text-red-400'
                     }`}>
-                      {tx.amount > 0 ? '+' : ''}${Math.abs(tx.amount).toFixed(2)}
+                      {tx.amount > 0 ? '+' : ''}₹{Math.abs(tx.amount).toFixed(2)}
                     </p>
                   </div>
                 </div>

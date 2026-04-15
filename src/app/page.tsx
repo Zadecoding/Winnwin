@@ -75,7 +75,7 @@ export default function Home() {
           <div className="container px-4 py-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/5">
               <FadeIn delay={0.1} direction="up" className="text-center px-4">
-                <div className="text-3xl md:text-4xl font-bold font-heading text-primary mb-1">$2.4M+</div>
+                <div className="text-3xl md:text-4xl font-bold font-heading text-primary mb-1">₹2.4M+</div>
                 <div className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Paid Today</div>
               </FadeIn>
               <FadeIn delay={0.2} direction="up" className="text-center px-4">
