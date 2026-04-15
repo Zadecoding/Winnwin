@@ -112,7 +112,7 @@ export default function WalletPage() {
                           </div>
                           <div>
                             <p className="font-medium text-sm">{method.name}</p>
-                            <p className="text-xs text-muted-foreground">Min: ${method.min}</p>
+                            <p className="text-xs text-muted-foreground">Min: ₹{method.min}</p>
                           </div>
                         </button>
                       );
@@ -152,7 +152,7 @@ export default function WalletPage() {
                         required
                       />
                     </div>
-                    <p className="text-xs text-muted-foreground mt-1">Minimum: ${selectedMethod.min}</p>
+                    <p className="text-xs text-muted-foreground mt-1">Minimum: ₹{selectedMethod.min}</p>
                   </div>
 
                   {/* Quick Amounts */}
@@ -168,7 +168,7 @@ export default function WalletPage() {
                             : 'bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-white'
                         }`}
                       >
-                        ${q}
+                        ₹{q}
                       </button>
                     ))}
                   </div>
@@ -223,7 +223,7 @@ export default function WalletPage() {
                     </div>
                     <div className="text-right">
                       <p className={`font-bold text-sm ${tx.type === 'deposit' ? 'text-emerald-400' : 'text-red-400'}`}>
-                        {tx.type === 'deposit' ? '+' : '-'}${Math.abs(tx.amount).toFixed(2)}
+                        {tx.type === 'deposit' ? '+' : '-'}₹{Math.abs(tx.amount).toFixed(2)}
                       </p>
                       <span className={`text-[10px] px-1.5 py-0.5 rounded ${
                         tx.status === 'completed'

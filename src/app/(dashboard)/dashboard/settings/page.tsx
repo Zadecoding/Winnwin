@@ -254,7 +254,7 @@ export default function SettingsPage() {
             <h2 className="text-lg font-bold text-white">Game & Display Preferences</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
-                { label: 'Currency', value: 'INR ($)', options: ['INR ($)', 'EUR (€)', 'GBP (£)', 'INR (₹)'] },
+                { label: 'Currency', value: 'INR (₹)', options: ['INR (₹)', 'EUR (€)', 'GBP (£)'] },
                 { label: 'Language', value: 'English', options: ['English', 'Hindi', 'Spanish', 'French'] },
                 { label: 'Odds Format', value: 'Decimal', options: ['Decimal', 'Fractional', 'American'] },
                 { label: 'Time Zone', value: 'Asia/Kolkata (IST)', options: ['Asia/Kolkata (IST)', 'UTC', 'America/New_York (EST)', 'Europe/London (GMT)'] },

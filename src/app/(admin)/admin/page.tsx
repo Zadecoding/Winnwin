@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { 
-  Users, Gamepad2, DollarSign, TrendingUp, 
+  Users, Gamepad2, IndianRupee, TrendingUp, 
   Shield, Activity, Settings, Bell, CheckCircle, XCircle, Clock,
   Ban, Eye, Edit
 } from 'lucide-react';
@@ -28,7 +28,7 @@ export default function AdminPage() {
   
   const stats = [
     { icon: Users, label: 'Total Users', value: '12,458', change: '+234 today', color: 'text-blue-400', bg: 'bg-blue-500/10' },
-    { icon: DollarSign, label: 'Total Revenue', value: '₹842K', change: '+12.5% this week', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+    { icon: IndianRupee, label: 'Total Revenue', value: '₹842K', change: '+12.5% this week', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
     { icon: Activity, label: 'Active Sessions', value: '1,847', change: 'Live now', color: 'text-primary', bg: 'bg-primary/10' },
     { icon: TrendingUp, label: 'Total Bets Today', value: '₹126K', change: '+8% vs yesterday', color: 'text-purple-400', bg: 'bg-purple-500/10' },
   ];
@@ -36,7 +36,7 @@ export default function AdminPage() {
   const TABS = [
     { id: 'overview', label: 'Overview', icon: Activity },
     { id: 'users', label: 'Users', icon: Users },
-    { id: 'withdrawals', label: 'Withdrawals', icon: DollarSign },
+    { id: 'withdrawals', label: 'Withdrawals', icon: IndianRupee },
     { id: 'games', label: 'Games', icon: Gamepad2 },
   ] as const;
 
@@ -135,7 +135,7 @@ export default function AdminPage() {
                       <Clock className="w-4 h-4" />
                     </div>
                     <div className="flex-1">
-                      <p className="font-medium text-white text-sm">{w.user} — ${w.amount}</p>
+                      <p className="font-medium text-white text-sm">{w.user} — ₹{w.amount}</p>
                       <p className="text-xs text-muted-foreground">{w.method}</p>
                     </div>
                     <div className="flex gap-1">
@@ -172,7 +172,7 @@ export default function AdminPage() {
                       <p className="text-xs text-muted-foreground">{user.email}</p>
                     </div>
                   </div>
-                  <p className="text-sm text-white font-bold text-center">${user.balance.toLocaleString()}</p>
+                  <p className="text-sm text-white font-bold text-center">₹{user.balance.toLocaleString()}</p>
                   <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-bold text-center">{user.tier}</span>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-bold text-center block ${
                     user.status === 'active' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'
@@ -206,7 +206,7 @@ export default function AdminPage() {
                 <div key={w.id} className="grid grid-cols-5 gap-4 px-6 py-4 items-center hover:bg-white/5 transition-colors">
                   <p className="text-xs text-muted-foreground font-mono">{w.id}</p>
                   <p className="font-medium text-white text-sm">{w.user}</p>
-                  <p className="font-black text-white">${w.amount.toLocaleString()}</p>
+                  <p className="font-black text-white">₹{w.amount.toLocaleString()}</p>
                   <p className="text-muted-foreground text-sm">{w.method}</p>
                   <div className="flex items-center justify-end gap-2">
                     <Button size="sm" className="h-8 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 border border-emerald-500/30 text-xs font-bold">

@@ -377,7 +377,7 @@ export default function GamePage({ params }: { params: Promise<{ id: string }> }
                             </div>
                           </div>
                           <span className={`font-black text-sm ${h.type === 'win' ? 'text-emerald-400' : 'text-red-400'}`}>
-                            {h.type === 'win' ? '+' : '-'}${h.amount.toFixed(2)}
+                            {h.type === 'win' ? '+' : '-'}₹{h.amount.toFixed(2)}
                           </span>
                         </div>
                       ))}
@@ -446,7 +446,7 @@ export default function GamePage({ params }: { params: Promise<{ id: string }> }
                             : 'bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-white'
                         }`}
                       >
-                        ${amount}
+                        ₹{amount}
                       </button>
                     ))}
                   </div>
@@ -462,7 +462,7 @@ export default function GamePage({ params }: { params: Promise<{ id: string }> }
                       onClick={() => setBetAmount(Math.floor(balance))}
                       className="w-full py-2 rounded-lg text-xs bg-white/5 hover:bg-white/10 text-white font-medium group"
                     >
-                      MAX <span className="text-primary hidden group-hover:inline ml-1">${Math.floor(balance)}</span>
+                      MAX <span className="text-primary hidden group-hover:inline ml-1">₹{Math.floor(balance)}</span>
                     </button>
                   </div>
 

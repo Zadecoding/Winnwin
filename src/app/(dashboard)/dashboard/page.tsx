@@ -97,9 +97,9 @@ export default function DashboardOverviewPage() {
                       </div>
                       <div className="text-right">
                         <p className={`font-bold ${Number(bet.win_amount) > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                          {Number(bet.win_amount) > 0 ? '+' : ''}${Number(bet.win_amount).toFixed(2)}
+                          {Number(bet.win_amount) > 0 ? '+' : ''}₹{Number(bet.win_amount).toFixed(2)}
                         </p>
-                        <p className="text-xs text-muted-foreground">Bet: ${Number(bet.amount).toFixed(2)}</p>
+                        <p className="text-xs text-muted-foreground">Bet: ₹{Number(bet.amount).toFixed(2)}</p>
                       </div>
                     </div>
                   ))
@@ -136,7 +136,7 @@ export default function DashboardOverviewPage() {
                         </div>
                       </div>
                       <p className={`font-bold ${tx.type === 'deposit' ? 'text-emerald-400' : 'text-white'}`}>
-                        {tx.type === 'deposit' ? '+' : '-'}${Number(tx.amount).toFixed(2)}
+                        {tx.type === 'deposit' ? '+' : '-'}₹{Number(tx.amount).toFixed(2)}
                       </p>
                     </div>
                   ))
