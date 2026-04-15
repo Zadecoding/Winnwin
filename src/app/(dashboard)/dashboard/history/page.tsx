@@ -4,43 +4,33 @@ import { useState } from 'react';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { 
   Filter, CheckCircle, XCircle, Minus, TrendingUp,
-  Gamepad2, ArrowUpDown, Calendar
+  Gamepad2, ArrowUpDown, Calendar, Loader2
 } from 'lucide-react';
 
 type TxType = 'all' | 'bet' | 'win' | 'deposit' | 'withdrawal';
 
-const HISTORY_DATA = [
-  { id: 1, type: 'win', game: 'Win Go', category: 'Lottery', amount: 150, bet: 50, date: '2026-04-13', time: '16:42', multiplier: '3x' },
-  { id: 2, type: 'bet', game: 'Fortune Gems 2', category: 'Slots', amount: -25, bet: 25, date: '2026-04-13', time: '15:30', multiplier: null },
-  { id: 3, type: 'win', game: 'Aviator', category: 'Mini Games', amount: 80, bet: 40, date: '2026-04-13', time: '14:11', multiplier: '2x' },
-  { id: 4, type: 'deposit', game: null, category: null, amount: 500, bet: null, date: '2026-04-13', time: '12:00', multiplier: null },
-  { id: 5, type: 'bet', game: 'K3 Lotre', category: 'Lottery', amount: -100, bet: 100, date: '2026-04-12', time: '20:15', multiplier: null },
-  { id: 6, type: 'win', game: 'Crazy 777', category: 'Slots', amount: 500, bet: 100, date: '2026-04-12', time: '18:00', multiplier: '5x' },
-  { id: 7, type: 'withdrawal', game: null, category: null, amount: -200, bet: null, date: '2026-04-12', time: '11:30', multiplier: null },
-  { id: 8, type: 'bet', game: 'TRX Wingo', category: 'Lottery', amount: -75, bet: 75, date: '2026-04-11', time: '22:05', multiplier: null },
-  { id: 9, type: 'win', game: 'Jackpot Fishing', category: 'Fishing', amount: 225, bet: 75, date: '2026-04-11', time: '19:30', multiplier: '3x' },
-  { id: 10, type: 'bet', game: 'Vortex', category: 'Mini Games', amount: -50, bet: 50, date: '2026-04-10', time: '17:00', multiplier: null },
-];
+import { useHistory } from '@/hooks/useHistory';
 
 const TYPE_LABELS: Record<string, string> = {
   all: 'All', bet: 'Bets', win: 'Wins', deposit: 'Deposits', withdrawal: 'Withdrawals'
 };
 
 export default function HistoryPage() {
+  const { history, loading } = useHistory();
   const [filter, setFilter] = useState<TxType>('all');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
 
-  const filtered = HISTORY_DATA
+  const filtered = history
     .filter(tx => filter === 'all' || tx.type === filter)
     .sort((a, b) => {
-      const da = new Date(`${a.date}T${a.time}`).getTime();
-      const db = new Date(`${b.date}T${b.time}`).getTime();
+      const da = a.timestamp.getTime();
+      const db = b.timestamp.getTime();
       return sortDir === 'desc' ? db - da : da - db;
     });
 
-  const totalWon = HISTORY_DATA.filter(t => t.type === 'win').reduce((s, t) => s + t.amount, 0);
-  const totalBet = HISTORY_DATA.filter(t => t.type === 'bet').reduce((s, t) => s + Math.abs(t.amount), 0);
-  const totalDeposited = HISTORY_DATA.filter(t => t.type === 'deposit').reduce((s, t) => s + t.amount, 0);
+  const totalWon = history.filter(t => t.type === 'win').reduce((s, t) => s + t.amount, 0);
+  const totalBet = history.filter(t => t.type === 'bet').reduce((s, t) => s + Math.abs(t.amount), 0);
+  const totalDeposited = history.filter(t => t.type === 'deposit').reduce((s, t) => s + t.amount, 0);
   const netPL = totalWon - totalBet;
 
   return (
@@ -108,7 +98,9 @@ export default function HistoryPage() {
             <span className="text-right">Amount</span>
           </div>
 
-          {filtered.length === 0 ? (
+          {loading ? (
+            <div className="py-20 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary" /></div>
+          ) : filtered.length === 0 ? (
             <div className="py-20 text-center text-muted-foreground">
               No transactions found.
             </div>

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
 
 /**
  * iGaming Seamless Wallet API Webhook
@@ -18,35 +19,52 @@ export async function POST(request: Request) {
 
     const { action, player_id, amount, transaction_id, game_id } = body;
 
-    // 2. Fetch User Balance from Database (e.g. Supabase)
-    // const { data: profile } = await supabase.from('profiles').select('balance').eq('id', player_id).single();
-    let currentBalance = 1000.00; // Mock balance
+    // We use a service role client because aggregators won't have the user's secure token
+    const supabaseAdmin = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!
+    );
+
+    // 2. Fetch User Balance from Database
+    const { data: wallet, error: walletError } = await supabaseAdmin
+      .from('wallets')
+      .select('balance')
+      .eq('user_id', player_id)
+      .single();
+      
+    if (walletError || !wallet) {
+      return NextResponse.json({ error: 'USER_NOT_FOUND' }, { status: 404 });
+    }
+
+    let currentBalance = Number(wallet.balance);
 
     // 3. Handle the Action
     switch (action) {
       case 'balance':
-        // The aggregator just wants to know if the player has enough money.
         return NextResponse.json({ balance: currentBalance });
 
       case 'bet':
-        // The player placed a bet in the iframe.
         if (currentBalance < amount) {
           return NextResponse.json({ error: 'INSUFFICIENT_FUNDS' }, { status: 400 });
         }
         currentBalance -= amount;
-        // await supabase.from('profiles').update({ balance: currentBalance }).eq('id', player_id);
+        
+        await supabaseAdmin
+          .from('wallets')
+          .update({ balance: currentBalance })
+          .eq('user_id', player_id);
+
         break;
 
       case 'win':
-        // The player won money in the iframe.
-        currentBalance += amount;
-        // await supabase.from('profiles').update({ balance: currentBalance }).eq('id', player_id);
-        break;
-
       case 'rollback':
-        // A bet was cancelled or errored, refund the user.
         currentBalance += amount;
-        // await supabase.from('profiles').update({ balance: currentBalance }).eq('id', player_id);
+        
+        await supabaseAdmin
+          .from('wallets')
+          .update({ balance: currentBalance })
+          .eq('user_id', player_id);
+          
         break;
 
       default:

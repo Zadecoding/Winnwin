@@ -3,17 +3,19 @@
 import { useState } from 'react';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { GameCard } from '@/components/games/GameCard';
-import { GAME_CATEGORIES, GAMES, GameCategory } from '@/lib/config/games';
+import { GAME_CATEGORIES, GameCategory } from '@/lib/config/games';
+import { useGames } from '@/hooks/useGames';
 import { Input } from '@/components/ui/input';
-import { Search, Flame, Trophy, LayoutGrid } from 'lucide-react';
+import { Search, Flame, Trophy, LayoutGrid, Loader2 } from 'lucide-react';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 export default function GamesCatalogPage() {
+  const { games, loading } = useGames();
   const [activeCategory, setActiveCategory] = useState<GameCategory | 'All'>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Filter logic
-  const filteredGames = GAMES.filter((game) => {
+  const filteredGames = games.filter((game) => {
     const matchesCategory = activeCategory === 'All' || game.category === activeCategory;
     const matchesSearch = game.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
@@ -54,7 +56,7 @@ export default function GamesCatalogPage() {
             </div>
             <div className="text-left">
               <h3 className="font-bold text-white">All Games</h3>
-              <p className="text-xs text-muted-foreground">{GAMES.length} Available</p>
+              <p className="text-xs text-muted-foreground">{games.length} Available</p>
             </div>
           </button>
           
@@ -117,7 +119,9 @@ export default function GamesCatalogPage() {
       </FadeIn>
 
       {/* Games Catalog Grid */}
-      {filteredGames.length > 0 ? (
+      {loading ? (
+        <div className="py-32 flex justify-center"><Loader2 className="w-10 h-10 animate-spin text-primary" /></div>
+      ) : filteredGames.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
           {filteredGames.map((game, idx) => (
             <FadeIn key={game.id} delay={0.05 * Math.min(idx, 10)} direction="up">

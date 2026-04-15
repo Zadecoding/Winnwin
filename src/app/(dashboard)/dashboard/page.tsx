@@ -1,14 +1,22 @@
 'use client';
 
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { HoverLiftCard } from '@/components/animations/HoverLiftCard';
-import { Wallet, Plus, ArrowDownToLine, History, Gamepad2, ArrowUpRight } from 'lucide-react';
+import { Wallet, Plus, ArrowDownToLine, History, Gamepad2, ArrowUpRight, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useDashboardData } from '@/hooks/useDashboardData';
 
 export default function DashboardOverviewPage() {
-  const [balance] = useState(1250.00); // Dummy data for UI
+  const { balance, recentGames, recentTransactions, loading } = useDashboardData();
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[50vh]">
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
@@ -73,23 +81,29 @@ export default function DashboardOverviewPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4 mt-4">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded bg-primary/20 flex items-center justify-center text-primary font-bold">
-                        L
+                {recentGames.length === 0 ? (
+                  <div className="text-sm text-center py-4 text-muted-foreground">No recent games played.</div>
+                ) : (
+                  recentGames.map((bet) => (
+                    <div key={bet.id} className="flex items-center justify-between p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded bg-primary/20 flex items-center justify-center text-primary font-bold">
+                          {bet.game_session?.game?.name?.[0] || 'G'}
+                        </div>
+                        <div>
+                          <p className="font-medium text-white">{bet.game_session?.game?.name || 'Unknown Game'}</p>
+                          <p className="text-xs text-muted-foreground">{new Date(bet.created_at).toLocaleString()}</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="font-medium text-white">Classic Lottery</p>
-                        <p className="text-xs text-muted-foreground">Today, 14:32</p>
+                      <div className="text-right">
+                        <p className={`font-bold ${Number(bet.win_amount) > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                          {Number(bet.win_amount) > 0 ? '+' : ''}${Number(bet.win_amount).toFixed(2)}
+                        </p>
+                        <p className="text-xs text-muted-foreground">Bet: ${Number(bet.amount).toFixed(2)}</p>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <p className="font-bold text-emerald-400">+$45.00</p>
-                      <p className="text-xs text-muted-foreground">Bet: $25.00</p>
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
               <Button variant="ghost" className="w-full mt-4 text-primary hover:text-primary/80 hover:bg-transparent">
                 View All Games
@@ -107,30 +121,26 @@ export default function DashboardOverviewPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4 mt-4">
-                <div className="flex items-center justify-between p-3 rounded-lg bg-white/5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
-                      <Plus className="w-5 h-5" />
+                {recentTransactions.length === 0 ? (
+                  <div className="text-sm text-center py-4 text-muted-foreground">No recent transactions.</div>
+                ) : (
+                  recentTransactions.map((tx) => (
+                    <div key={tx.id} className="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                      <div className="flex items-center gap-3">
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tx.type === 'deposit' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-destructive/20 text-destructive'}`}>
+                          {tx.type === 'deposit' ? <Plus className="w-5 h-5" /> : <ArrowDownToLine className="w-5 h-5" />}
+                        </div>
+                        <div>
+                          <p className="font-medium text-white capitalize">{tx.type}</p>
+                          <p className="text-xs text-muted-foreground">{new Date(tx.created_at).toLocaleDateString()}</p>
+                        </div>
+                      </div>
+                      <p className={`font-bold ${tx.type === 'deposit' ? 'text-emerald-400' : 'text-white'}`}>
+                        {tx.type === 'deposit' ? '+' : '-'}${Number(tx.amount).toFixed(2)}
+                      </p>
                     </div>
-                    <div>
-                      <p className="font-medium text-white">Deposit</p>
-                      <p className="text-xs text-muted-foreground">Crypto (USDT)</p>
-                    </div>
-                  </div>
-                  <p className="font-bold text-white">+$500.00</p>
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-lg bg-white/5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center text-destructive">
-                      <ArrowDownToLine className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-white">Withdrawal</p>
-                      <p className="text-xs text-muted-foreground">Bank Transfer</p>
-                    </div>
-                  </div>
-                  <p className="font-bold text-white">-$1,200.00</p>
-                </div>
+                  ))
+                )}
               </div>
               <Button variant="ghost" className="w-full mt-7 text-primary hover:text-primary/80 hover:bg-transparent">
                 View All Transactions

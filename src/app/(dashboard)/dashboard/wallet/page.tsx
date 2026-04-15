@@ -17,12 +17,7 @@ const PAYMENT_METHODS = [
   { id: 'card', name: 'Debit / Credit Card', icon: CreditCard, type: 'card', min: 10 },
 ];
 
-const TRANSACTION_HISTORY = [
-  { type: 'deposit', method: 'USDT (TRC20)', amount: 500, date: 'Today, 14:32', status: 'completed' },
-  { type: 'withdraw', method: 'Bank Transfer', amount: 200, date: 'Yesterday, 09:10', status: 'completed' },
-  { type: 'deposit', method: 'Bitcoin', amount: 300, date: 'Apr 11, 18:45', status: 'pending' },
-  { type: 'withdraw', method: 'UPI', amount: 150, date: 'Apr 10, 12:00', status: 'completed' },
-];
+import { useWallet } from '@/hooks/useWallet';
 
 export default function WalletPage() {
   const [tab, setTab] = useState<'deposit' | 'withdraw'>('deposit');
@@ -31,7 +26,7 @@ export default function WalletPage() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [success, setSuccess] = useState(false);
   const [copied, setCopied] = useState(false);
-  const balance = 1250.00;
+  const { balance, transactions, loading, createTransaction } = useWallet();
 
   const quickAmounts = [50, 100, 200, 500, 1000];
 
@@ -45,11 +40,16 @@ export default function WalletPage() {
     e.preventDefault();
     if (!amount || Number(amount) < selectedMethod.min) return;
     setIsProcessing(true);
-    await new Promise(r => setTimeout(r, 2000));
-    setIsProcessing(false);
-    setSuccess(true);
-    setTimeout(() => setSuccess(false), 3000);
-    setAmount('');
+    try {
+      await createTransaction(tab === 'withdraw' ? 'withdrawal' : 'deposit', Number(amount), { method: selectedMethod.name });
+      setSuccess(true);
+      setTimeout(() => setSuccess(false), 3000);
+      setAmount('');
+    } catch (error) {
+      console.error('Transaction failed:', error);
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   return (
@@ -204,32 +204,38 @@ export default function WalletPage() {
               <Clock className="w-4 h-4 text-primary" /> Recent Transactions
             </h3>
             <div className="space-y-3">
-              {TRANSACTION_HISTORY.map((tx, i) => (
-                <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                    tx.type === 'deposit' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'
-                  }`}>
-                    {tx.type === 'deposit' ? <Plus className="w-5 h-5" /> : <ArrowDownToLine className="w-5 h-5" />}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium text-white text-sm capitalize">{tx.type}</p>
-                    <p className="text-xs text-muted-foreground truncate">{tx.method}</p>
-                    <p className="text-xs text-muted-foreground">{tx.date}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className={`font-bold text-sm ${tx.type === 'deposit' ? 'text-emerald-400' : 'text-red-400'}`}>
-                      {tx.type === 'deposit' ? '+' : '-'}${tx.amount}
-                    </p>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded ${
-                      tx.status === 'completed'
-                        ? 'bg-emerald-500/20 text-emerald-400'
-                        : 'bg-yellow-500/20 text-yellow-400'
+              {loading ? (
+                <div className="py-8 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-primary" /></div>
+              ) : transactions.length === 0 ? (
+                <div className="text-sm text-center py-4 text-muted-foreground">No recent transactions.</div>
+              ) : (
+                transactions.map((tx) => (
+                  <div key={tx.id} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                      tx.type === 'deposit' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'
                     }`}>
-                      {tx.status}
-                    </span>
+                      {tx.type === 'deposit' ? <Plus className="w-5 h-5" /> : <ArrowDownToLine className="w-5 h-5" />}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-white text-sm capitalize">{tx.type}</p>
+                      <p className="text-xs text-muted-foreground truncate">{tx.metadata?.method || 'System'}</p>
+                      <p className="text-xs text-muted-foreground">{new Date(tx.created_at).toLocaleDateString()}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className={`font-bold text-sm ${tx.type === 'deposit' ? 'text-emerald-400' : 'text-red-400'}`}>
+                        {tx.type === 'deposit' ? '+' : '-'}${Math.abs(tx.amount).toFixed(2)}
+                      </p>
+                      <span className={`text-[10px] px-1.5 py-0.5 rounded ${
+                        tx.status === 'completed'
+                          ? 'bg-emerald-500/20 text-emerald-400'
+                          : tx.status === 'failed' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'
+                      }`}>
+                        {tx.status}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
         </FadeIn>
